@@ -8,49 +8,42 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { useTranslations } from '@/hooks/use-translations';
 
 export default function HomeScreen() {
+  const messages = useTranslations();
+  const devMenuHint = Platform.select({
+    web: messages.browserDevTools,
+    default: Device.isDevice
+      ? messages.deviceDevTools
+      : messages.simulatorDevTools(Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d'),
+  });
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <ThemedView style={styles.heroSection}>
           <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
+            {messages.welcome}
           </ThemedText>
         </ThemedView>
 
         <ThemedText type="code" style={styles.code}>
-          get started
+          {messages.getStarted}
         </ThemedText>
 
         <ThemedView type="backgroundElement" style={styles.stepContainer}>
           <HintRow
-            title="Try editing"
+            title={messages.tryEditing}
             hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
           <HintRow
-            title="Fresh start"
+            title={messages.devTools}
+            hint={<ThemedText type="small">{devMenuHint}</ThemedText>}
+          />
+          <HintRow
+            title={messages.freshStart}
             hint={<ThemedText type="code">npm run reset-project</ThemedText>}
           />
         </ThemedView>

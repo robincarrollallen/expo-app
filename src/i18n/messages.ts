@@ -1,0 +1,33 @@
+import type { ThemeMode } from '@/stores/modules/theme';
+
+export type Messages = {
+  home: string;
+  explore: string;
+  docs: string;
+  welcome: string;
+  getStarted: string;
+  tryEditing: string;
+  devTools: string;
+  freshStart: string;
+  browserDevTools: string;
+  deviceDevTools: string;
+  simulatorDevTools: (shortcut: string) => string;
+  exploreDescription: string;
+  expoDocs: string;
+  learnMore: string;
+  routing: string;
+  routingScreens: string;
+  routingLayout: string;
+  platforms: string;
+  platformsDescription: string;
+  images: string;
+  imagesDescription: string;
+  colorModes: string;
+  colorModesDescription: string;
+  animations: string;
+  animationsDescription: string;
+  preferences: string;
+  theme: string;
+  themeModes: Record<ThemeMode, string>;
+  language: string;
+};
