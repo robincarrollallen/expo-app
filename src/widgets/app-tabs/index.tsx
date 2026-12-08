@@ -3,7 +3,7 @@ import { NativeTabs } from 'expo-router/native-tabs';
 import { useTheme } from '@/hooks/use-theme';
 import { useTranslations } from '@/hooks/use-translations';
 
-export default function AppTabs() {
+export function AppTabs() {
   const colors = useTheme();
   const messages = useTranslations();
 

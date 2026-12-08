@@ -4,9 +4,9 @@ import { type ComponentProps } from 'react';
 
 import { isWeb } from '@/constants/platform';
 
-type Props = Omit<ComponentProps<typeof Link>, 'href'> & { href: Href & string };
+type AppLinkProps = Omit<ComponentProps<typeof Link>, 'href'> & { href: Href & string };
 
-export function ExternalLink({ href, ...rest }: Props) {
+export function AppLink({ href, ...rest }: AppLinkProps) {
   return (
     <Link
       target="_blank"

@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 import { View, StyleSheet } from 'react-native';
 
-import { ThemedText } from './themed-text';
-import { ThemedView } from './themed-view';
-
+import { AppText } from '@/components/app-text';
+import { AppView } from '@/components/app-view';
 import { Spacing } from '@/constants/theme';
 
 type HintRowProps = {
@@ -11,13 +10,13 @@ type HintRowProps = {
   hint?: ReactNode;
 };
 
-export function HintRow({ title = 'Try editing', hint = 'app/index.tsx' }: HintRowProps) {
+export function HintRow({ title = 'Try editing', hint = 'src/features/index/index.tsx' }: HintRowProps) {
   return (
     <View style={styles.stepRow}>
-      <ThemedText type="small">{title}</ThemedText>
-      <ThemedView type="backgroundSelected" style={styles.codeSnippet}>
-        <ThemedText themeColor="textSecondary">{hint}</ThemedText>
-      </ThemedView>
+      <AppText type="small">{title}</AppText>
+      <AppView type="backgroundSelected" style={styles.codeSnippet}>
+        <AppText themeColor="textSecondary">{hint}</AppText>
+      </AppView>
     </View>
   );
 }

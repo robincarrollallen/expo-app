@@ -16,8 +16,8 @@ export const zhCN: Messages = {
   expoDocs: 'Expo 文档',
   learnMore: '了解更多',
   routing: '文件路由',
-  routingScreens: '应用有两个页面：src/app/index.tsx 和 src/app/explore.tsx。',
-  routingLayout: '布局文件 src/app/_layout.tsx 配置了标签栏导航。',
+  routingScreens: 'src/app/index.tsx 和 src/app/explore.tsx 是路由入口，页面内容在 src/features/。',
+  routingLayout: '根布局入口 src/app/_layout.tsx 加载 src/features/_layout/ 中的标签栏布局。',
   platforms: '支持 Android、iOS 和 Web',
   platformsDescription:
     '你可以在 Android、iOS 和浏览器中打开此项目。在运行项目的终端按 w 即可打开网页版。',
@@ -28,7 +28,7 @@ export const zhCN: Messages = {
     '你可以在主题设置中选用浅色、深色或跟随系统。useTheme() 提供当前主题的配色。',
   animations: '动画',
   animationsDescription:
-    'src/components/ui/collapsible.tsx 组件使用 react-native-reanimated 实现展开动画。',
+    'src/components/collapsible/index.tsx 组件使用 react-native-reanimated 实现展开动画。',
   preferences: '偏好设置',
   theme: '主题',
   themeModes: { system: '跟随系统', light: '浅色', dark: '深色' },

@@ -16,8 +16,8 @@ export const en: Messages = {
   expoDocs: 'Expo documentation',
   learnMore: 'Learn more',
   routing: 'File-based routing',
-  routingScreens: 'This app has two screens: src/app/index.tsx and src/app/explore.tsx.',
-  routingLayout: 'The layout file in src/app/_layout.tsx sets up the tab navigator.',
+  routingScreens: 'The routes in src/app/index.tsx and src/app/explore.tsx load screens from src/features/.',
+  routingLayout: 'The root layout in src/app/_layout.tsx loads the tab layout from src/features/_layout/.',
   platforms: 'Android, iOS, and web support',
   platformsDescription:
     'You can open this project on Android, iOS, and the web. To open the web version, press w in the terminal running this project.',
@@ -29,7 +29,7 @@ export const en: Messages = {
     'Use the theme setting to choose light or dark mode, or match your device. The useTheme() hook supplies the colors for the active theme.',
   animations: 'Animations',
   animationsDescription:
-    'The src/components/ui/collapsible.tsx component uses react-native-reanimated to animate opening this hint.',
+    'The src/components/collapsible/index.tsx component uses react-native-reanimated to animate opening this hint.',
   preferences: 'Preferences',
   theme: 'Theme',
   themeModes: { system: 'System', light: 'Light', dark: 'Dark' },

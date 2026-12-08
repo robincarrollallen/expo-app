@@ -2,7 +2,7 @@
 
 /**
  * This script is used to reset the project to a blank state.
- * It deletes or moves the /src and /scripts directories to /example based on user input and creates a new /src/app directory with an index.tsx and _layout.tsx file.
+ * It deletes or archives /src and /scripts, then creates fresh routes in /src/app and a home screen in /src/features/index.
  * Demo images in /assets/images are deleted or moved along with them.
  * You can remove the `reset-project` script from package.json and safely delete this file after running it.
  */
@@ -15,6 +15,7 @@ const root = process.cwd();
 const oldDirs = ["src", "scripts"];
 const exampleDir = "example";
 const newAppDir = "src/app";
+const newHomeFeatureDir = "src/features/index";
 const exampleDirPath = path.join(root, exampleDir);
 // Demo images and folders used only by the files in /src
 const exampleAssets = [
@@ -29,12 +30,15 @@ const exampleAssets = [
   "tabIcons",
 ];
 
-const indexContent = `import { Text, View, StyleSheet } from "react-native";
+const indexContent = `export { HomeScreen as default } from "@/features/index";
+`;
 
-export default function Index() {
+const homeScreenContent = `import { Text, View, StyleSheet } from "react-native";
+
+export function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <Text>Edit src/features/index/index.tsx to edit this screen.</Text>
     </View>
   );
 }
@@ -103,10 +107,14 @@ const moveDirectories = async (userInput) => {
       }
     }
 
-    // Create new /src/app directory
     const newAppDirPath = path.join(root, newAppDir);
+    const homeFeaturePath = path.join(root, newHomeFeatureDir);
     await fs.promises.mkdir(newAppDirPath, { recursive: true });
+    await fs.promises.mkdir(homeFeaturePath, { recursive: true });
     console.log("\n📁 New /src/app directory created.");
+
+    await fs.promises.writeFile(path.join(homeFeaturePath, "index.tsx"), homeScreenContent);
+    console.log("📄 src/features/index/index.tsx created.");
 
     // Create index.tsx
     const indexPath = path.join(newAppDirPath, "index.tsx");
@@ -120,7 +128,7 @@ const moveDirectories = async (userInput) => {
 
     console.log("\n✅ Project reset complete. Next steps:");
     console.log(
-      `1. Run \`npx expo start\` to start a development server.\n2. Edit src/app/index.tsx to edit the main screen.\n3. Put all your application code in /src, only screens and layout files should be in /src/app.${
+      `1. Run \`npx expo start\` to start a development server.\n2. Edit src/features/index/index.tsx to edit the main screen.\n3. Put route entries and configuration in /src/app and page content in /src/features.${
         userInput === "y"
           ? `\n4. Delete the /${exampleDir} directory when you're done referencing it.`
           : ""

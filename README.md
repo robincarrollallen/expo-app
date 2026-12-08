@@ -23,7 +23,7 @@ In the output, you'll find options to open the app in a
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
 - [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Define route entries in **src/app** and edit screen content in the matching directory under **src/features**. For example, **src/app/index.tsx** loads the home screen from **src/features/index/index.tsx**. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
 ## Get a fresh project
 
@@ -33,7 +33,7 @@ When you're ready, run:
 npm run reset-project
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+This command can archive the starter code in **example** and creates fresh route entries in **src/app** with a home screen in **src/features/index**.
 
 ### Other setup steps
 

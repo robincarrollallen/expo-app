@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { RadioButton } from '@/components/ui/radio-button';
+import { AppText } from '@/components/app-text';
+import { AppView } from '@/components/app-view';
+import { RadioGroup } from '@/components/radiogroup';
 import { Spacing } from '@/constants/theme';
 import { useTranslations } from '@/hooks/use-translations';
 import { languages, locales } from '@/i18n';
@@ -17,25 +17,26 @@ export function Preferences() {
   const setLanguage = useLanguageStore((state) => state.setLanguage);
 
   return (
-    <ThemedView type="backgroundElement" style={styles.panel}>
-      <ThemedText accessibilityRole="header" style={styles.heading}>
+    <AppView type="backgroundElement" style={styles.panel}>
+      <AppText accessibilityRole="header" style={styles.heading}>
         {messages.preferences}
-      </ThemedText>
-      <RadioButton
+      </AppText>
+      <RadioGroup
+        button
         label={messages.theme}
         options={themeModes}
         getLabel={(option) => messages.themeModes[option]}
         value={mode}
         onChange={setMode}
       />
-      <RadioButton
+      <RadioGroup
         label={messages.language}
         options={languages}
         getLabel={(option) => locales[option].label}
         value={language}
         onChange={setLanguage}
       />
-    </ThemedView>
+    </AppView>
   );
 }
 

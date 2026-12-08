@@ -10,15 +10,14 @@ import { SymbolView } from 'expo-symbols';
 import type { ComponentProps } from 'react';
 import { Pressable, View, StyleSheet } from 'react-native';
 
+import { AppLink } from '@/components/app-link';
+import { AppText } from '@/components/app-text';
+import { AppView } from '@/components/app-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useTranslations } from '@/hooks/use-translations';
 
-import { ExternalLink } from './external-link';
-import { ThemedText } from './themed-text';
-import { ThemedView } from './themed-view';
-
-export default function AppTabs() {
+export function AppTabs() {
   const messages = useTranslations();
 
   return (
@@ -40,44 +39,44 @@ export default function AppTabs() {
 
 type TabButtonProps = Omit<TabTriggerSlotProps, 'ref'> & Pick<ComponentProps<typeof Pressable>, 'ref'>;
 
-export function TabButton({ children, isFocused, ...props }: TabButtonProps) {
+function TabButton({ children, isFocused, ...props }: TabButtonProps) {
   return (
     <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
-      <ThemedView
+      <AppView
         type={isFocused ? 'backgroundSelected' : 'backgroundElement'}
         style={styles.tabButtonView}>
-        <ThemedText type="small" themeColor={isFocused ? 'text' : 'textSecondary'}>
+        <AppText type="small" themeColor={isFocused ? 'text' : 'textSecondary'}>
           {children}
-        </ThemedText>
-      </ThemedView>
+        </AppText>
+      </AppView>
     </Pressable>
   );
 }
 
-export function CustomTabList(props: TabListProps) {
+function CustomTabList(props: TabListProps) {
   const colors = useTheme();
   const messages = useTranslations();
 
   return (
     <View {...props} style={styles.tabListContainer}>
-      <ThemedView type="backgroundElement" style={styles.innerContainer}>
-        <ThemedText type="smallBold" style={styles.brandText}>
+      <AppView type="backgroundElement" style={styles.innerContainer}>
+        <AppText type="smallBold" style={styles.brandText}>
           Expo Starter
-        </ThemedText>
+        </AppText>
 
         {props.children}
 
-        <ExternalLink href="https://docs.expo.dev" asChild>
+        <AppLink href="https://docs.expo.dev" asChild>
           <Pressable style={styles.externalPressable}>
-            <ThemedText type="link">{messages.docs}</ThemedText>
+            <AppText type="link">{messages.docs}</AppText>
             <SymbolView
               tintColor={colors.text}
               name={{ ios: 'arrow.up.right.square', web: 'link' }}
               size={12}
             />
           </Pressable>
-        </ExternalLink>
-      </ThemedView>
+        </AppLink>
+      </AppView>
     </View>
   );
 }
