@@ -1,14 +1,14 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { Suspense, use, useEffect } from 'react';
 import { Platform } from 'react-native';
 
 import { useAppColorScheme } from '@/hooks/use-theme';
+import { useTranslations } from '@/hooks/use-translations';
 import { languageReady, useLanguageStore } from '@/stores/modules/language';
 import { themeReady } from '@/stores/modules/theme';
 import { AnimatedSplashOverlay } from '@/widgets/animated-splash-overlay';
-import { AppTabs } from '@/widgets/app-tabs';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -27,6 +27,7 @@ function AppLayout() {
 
   const colorScheme = useAppColorScheme();
   const language = useLanguageStore((state) => state.language);
+  const messages = useTranslations();
 
   useEffect(() => {
     if (Platform.OS === 'web') document.documentElement.lang = language;
@@ -36,7 +37,15 @@ function AppLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
       <AnimatedSplashOverlay />
-      <AppTabs />
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Protected guard={__DEV__}>
+          <Stack.Screen
+            name="component-examples"
+            options={{ title: messages.componentExamples, headerBackTitle: messages.back }}
+          />
+        </Stack.Protected>
+      </Stack>
     </ThemeProvider>
   );
 }

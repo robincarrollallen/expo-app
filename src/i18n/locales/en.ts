@@ -3,6 +3,8 @@ import type { Messages } from '../messages';
 export const en: Messages = {
   home: 'Home',
   explore: 'Explore',
+  componentExamples: __DEV__ ? 'Examples' : '',
+  back: 'Back',
   docs: 'Docs',
   welcome: 'Welcome to\u00a0Expo',
   getStarted: 'get started',
@@ -16,8 +18,8 @@ export const en: Messages = {
   expoDocs: 'Expo documentation',
   learnMore: 'Learn more',
   routing: 'File-based routing',
-  routingScreens: 'The routes in src/app/index.tsx and src/app/explore.tsx load screens from src/features/.',
-  routingLayout: 'The root layout in src/app/_layout.tsx loads the tab layout from src/features/_layout/.',
+  routingScreens: 'The routes in src/app/(tabs) load screens from src/features/(tabs).',
+  routingLayout: 'The root layout defines the stack. The layout in src/app/(tabs) defines the tabs.',
   platforms: 'Android, iOS, and web support',
   platformsDescription:
     'You can open this project on Android, iOS, and the web. To open the web version, press w in the terminal running this project.',

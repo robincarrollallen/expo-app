@@ -31,6 +31,11 @@ export function AppTabs() {
           <TabTrigger name="explore" href="/explore" asChild>
             <TabButton>{messages.explore}</TabButton>
           </TabTrigger>
+          {__DEV__ && (
+            <AppLink href="/component-examples" asChild>
+              <TabButton>{messages.componentExamples}</TabButton>
+            </AppLink>
+          )}
         </CustomTabList>
       </TabList>
     </Tabs>
@@ -59,7 +64,9 @@ function CustomTabList(props: TabListProps) {
 
   return (
     <View {...props} style={styles.tabListContainer}>
-      <AppView type="backgroundElement" style={styles.innerContainer}>
+      <AppView
+        type="backgroundElement"
+        style={[styles.innerContainer, __DEV__ && styles.wrappingTabs]}>
         <AppText type="smallBold" style={styles.brandText}>
           Expo Starter
         </AppText>
@@ -99,6 +106,10 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     gap: Spacing.two,
     maxWidth: MaxContentWidth,
+  },
+  wrappingTabs: {
+    flexShrink: 1,
+    flexWrap: 'wrap',
   },
   brandText: {
     marginRight: 'auto',

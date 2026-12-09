@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Component Examples",
+    "slug": "component-examples",
+    "scheme": "component-examples",
+    "plugins": [
+      "expo-router",
+      "expo-status-bar"
+    ],
+    "web": {
+      "output": "single"
+    }
+  }
+}

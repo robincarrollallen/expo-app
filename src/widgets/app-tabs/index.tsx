@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
 
 import { useTheme } from '@/hooks/use-theme';
@@ -28,6 +29,17 @@ export function AppTabs() {
           renderingMode="template"
         />
       </NativeTabs.Trigger>
+
+      {/* A disabled native trigger still emits tabPress and keeps the current tab selected. */}
+      {__DEV__ && (
+        <NativeTabs.Trigger
+          name="open-component-examples"
+          disabled
+          listeners={{ tabPress: () => router.navigate('/component-examples') }}>
+          <NativeTabs.Trigger.Label>{messages.componentExamples}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon sf="square.grid.2x2" md="widgets" />
+        </NativeTabs.Trigger>
+      )}
     </NativeTabs>
   );
 }

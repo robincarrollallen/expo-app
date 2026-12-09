@@ -3,6 +3,8 @@ import type { Messages } from '../messages';
 export const zhCN: Messages = {
   home: '首页',
   explore: '探索',
+  componentExamples: __DEV__ ? '组件示例' : '',
+  back: '返回',
   docs: '文档',
   welcome: '欢迎使用 Expo',
   getStarted: '快速开始',
@@ -16,8 +18,8 @@ export const zhCN: Messages = {
   expoDocs: 'Expo 文档',
   learnMore: '了解更多',
   routing: '文件路由',
-  routingScreens: 'src/app/index.tsx 和 src/app/explore.tsx 是路由入口，页面内容在 src/features/。',
-  routingLayout: '根布局入口 src/app/_layout.tsx 加载 src/features/_layout/ 中的标签栏布局。',
+  routingScreens: 'src/app/(tabs) 中的路由入口加载 src/features/(tabs) 中的页面。',
+  routingLayout: '根布局定义导航栈，src/app/(tabs) 下的布局定义标签栏。',
   platforms: '支持 Android、iOS 和 Web',
   platformsDescription:
     '你可以在 Android、iOS 和浏览器中打开此项目。在运行项目的终端按 w 即可打开网页版。',

@@ -10,7 +10,10 @@ type HintRowProps = {
   hint?: ReactNode;
 };
 
-export function HintRow({ title = 'Try editing', hint = 'src/features/index/index.tsx' }: HintRowProps) {
+export function HintRow({
+  title = 'Try editing',
+  hint = 'src/features/(tabs)/index/index.tsx',
+}: HintRowProps) {
   return (
     <View style={styles.stepRow}>
       <AppText type="small">{title}</AppText>

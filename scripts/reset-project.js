@@ -2,7 +2,7 @@
 
 /**
  * This script is used to reset the project to a blank state.
- * It deletes or archives /src and /scripts, then creates fresh routes in /src/app and a home screen in /src/features/index.
+ * It deletes or archives /src, /scripts, and the example package, then creates fresh app routes and a home screen.
  * Demo images in /assets/images are deleted or moved along with them.
  * You can remove the `reset-project` script from package.json and safely delete this file after running it.
  */
@@ -12,7 +12,7 @@ const path = require("path");
 const readline = require("readline");
 
 const root = process.cwd();
-const oldDirs = ["src", "scripts"];
+const oldDirs = ["src", "scripts", "packages/component-examples"];
 const exampleDir = "example";
 const newAppDir = "src/app";
 const newHomeFeatureDir = "src/features/index";
@@ -79,6 +79,7 @@ const moveDirectories = async (userInput) => {
       if (fs.existsSync(oldDirPath)) {
         if (userInput === "y") {
           const newDirPath = path.join(root, exampleDir, dir);
+          await fs.promises.mkdir(path.dirname(newDirPath), { recursive: true });
           await fs.promises.rename(oldDirPath, newDirPath);
           console.log(`➡️ /${dir} moved to /${exampleDir}/${dir}.`);
         } else {
@@ -128,7 +129,7 @@ const moveDirectories = async (userInput) => {
 
     console.log("\n✅ Project reset complete. Next steps:");
     console.log(
-      `1. Run \`npx expo start\` to start a development server.\n2. Edit src/features/index/index.tsx to edit the main screen.\n3. Put route entries and configuration in /src/app and page content in /src/features.${
+      `1. Run \`pnpm start\` to start a development server.\n2. Edit src/features/index/index.tsx to edit the main screen.\n3. Put route entries and configuration in /src/app and page content in /src/features.${
         userInput === "y"
           ? `\n4. Delete the /${exampleDir} directory when you're done referencing it.`
           : ""

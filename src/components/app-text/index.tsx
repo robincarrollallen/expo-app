@@ -1,6 +1,6 @@
 import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
-import { Fonts, ThemeColor } from '@/constants/theme';
+import { Fonts, type ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type AppTextProps = TextProps & {
@@ -11,7 +11,12 @@ export type AppTextProps = TextProps & {
 export function AppText({ style, type = 'default', themeColor, ...rest }: AppTextProps) {
   const theme = useTheme();
 
-  return <Text style={[{ color: theme[themeColor ?? 'text'] }, styles[type], style]} {...rest} />;
+  return (
+    <Text
+      style={[{ color: theme.text }, styles[type], themeColor && { color: theme[themeColor] }, style]}
+      {...rest}
+    />
+  );
 }
 
 const styles = StyleSheet.create({

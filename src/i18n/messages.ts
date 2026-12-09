@@ -3,6 +3,8 @@ import type { ThemeMode } from '@/stores/modules/theme';
 export type Messages = {
   home: string;
   explore: string;
+  componentExamples: string;
+  back: string;
   docs: string;
   welcome: string;
   getStarted: string;

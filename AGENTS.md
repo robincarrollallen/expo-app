@@ -10,24 +10,27 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+Use the pnpm version declared in `package.json`.
 
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
+pnpm install --frozen-lockfile
+pnpm exec expo install <package>  # resolves SDK-compatible package versions
+pnpm start
+pnpm lint
+pnpm typecheck
+pnpm check
+pnpm dlx expo-doctor
+pnpm exec expo install --fix
 ```
 
-Run lint and typecheck before declaring any task done.
+Use `pnpm exec expo install` to add application dependencies. Run `pnpm check` before declaring any task done. GitHub Actions runs the same command for pull requests and pushes to `main`.
 
 ## Navigation & Routing
 
 - Use **Expo Router** for all navigation. Keep `src/app/` for route entry points, route configuration, and navigation wiring. Put screen and layout implementations in matching modules under `src/features/` and re-export their entry components as defaults from the routes.
 - Mirror the route file's path without its extension as a feature directory. For example, `src/app/index.tsx` maps to `src/features/index/index.tsx`, `src/app/explore.tsx` maps to `src/features/explore/index.tsx`, and `src/app/_layout.tsx` maps to `src/features/_layout/index.tsx`. Keep page-specific helpers, subcomponents, and styles in that feature directory.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
+- Use `AppLink` for links and import `router` and `useLocalSearchParams` from `expo-router` for imperative navigation and route parameters.
+- `AppLink` uses Expo Router for in-app routes and opens external HTTP(S) pages in the in-app browser on native. External pages default to a new tab on Web. The caller's `onPress` runs first and can call `event.preventDefault()` synchronously to cancel navigation.
 - Docs: https://docs.expo.dev/router/introduction.md
 
 ## Component conventions
@@ -36,17 +39,17 @@ Run lint and typecheck before declaring any task done.
 - Give each control and widget its own `kebab-case` directory with an `index.tsx` entry point and a matching `PascalCase` named export. For example, `src/components/app-link/index.tsx` exports `AppLink` and `src/widgets/preferences/index.tsx` exports `Preferences`. Import them by directory, such as `@/components/app-link` and `@/widgets/preferences`. Name props types `<ComponentName>Props` and keep private helpers and styles in the same directory. Use the exports required by Expo Router for route files.
 - Give reusable controls typed props and callbacks. For a selection, let the caller own `value` and provide `onChange`. Pass translated labels and content through props or `children`. Keep feature state, persistence, navigation, and translation lookup in compositions or hooks owned by the feature.
 - Shared controls can use other controls, theme and platform utilities, and the existing wrappers `AppText`, `AppView`, and `AppLink`. Widgets can compose controls and connect to app state or translations. Features can assemble widgets and controls. Keep dependencies flowing from routes to features, and from features to widgets and controls. Pass route-specific data and actions through props and callbacks.
-- Use `AppText`, `AppView`, `useTheme()`, and the shared `Spacing` values where appropriate. Put static styles in `StyleSheet.create` and derive dynamic styles from props, interaction state, or the theme. Keep shared components compatible with iOS, Android, and Web. When implementations differ, place variants such as `index.web.tsx` beside `index.tsx` and use matching public props and exports.
+- Use `AppText`, `AppView`, `useTheme()`, and the shared `Spacing` values where appropriate. `AppText` applies the variant style, then an explicit `themeColor`, then the caller's `style`. Put static styles in `StyleSheet.create` and derive dynamic styles from props, interaction state, or the theme. Keep shared components compatible with iOS, Android, and Web. When implementations differ, place variants such as `index.web.tsx` beside `index.tsx` and use matching public props and exports.
 - Give interactive controls a meaningful accessibility role, label, and state as applicable. Keep touch targets usable, support font scaling, and allow translated labels to wrap when needed.
-- For AI-assisted changes, apply these conventions to new and edited code. Keep unrelated component migrations out of the change. Run lint and type checking and fix violations at their source without suppressing or weakening the rules.
+- For AI-assisted changes, apply these conventions to new and edited code. Keep unrelated component migrations out of the change. Fix check failures at their source without suppressing or weakening the rules.
 
 ## Building with EAS
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
+Use `pnpm dlx eas-cli@latest <command>` for cloud builds, signing, submissions, and over-the-air updates. Substitute that command for bare `eas` in documentation examples.
 Docs: https://docs.expo.dev/eas/index.md
 
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+- Expo Go can load the native modules it bundles. After adding a library with native code, use `pnpm exec expo run:ios` or `pnpm exec expo run:android` for a local development build, or run `pnpm dlx eas-cli@latest build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md

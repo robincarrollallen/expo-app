@@ -1,6 +1,7 @@
 {
   "name": "expo-app",
   "version": "1.0.0",
+  "packageManager": "pnpm@10.25.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/ui": "~58.1.0",
@@ -37,6 +38,7 @@
   },
   "scripts": {
     "start": "expo start",
+    "examples": "pnpm --filter component-examples --fail-if-no-match start",
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
     "ios": "expo start --ios",
@@ -46,7 +48,9 @@
     "bulid": "expo export --platform web",
     "build:web:ssr": "expo export --platform web --output-dir dist-ssr",
     "build:web:csr": "expo export --platform web --output-dir dist-csr",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm lint && pnpm typecheck"
   },
   "private": true
 }

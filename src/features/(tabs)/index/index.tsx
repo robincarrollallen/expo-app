@@ -36,7 +36,7 @@ export function HomeScreen() {
         <AppView type="backgroundElement" style={styles.stepContainer}>
           <HintRow
             title={messages.tryEditing}
-            hint={<AppText type="code">src/features/index/index.tsx</AppText>}
+            hint={<AppText type="code">src/features/(tabs)/index/index.tsx</AppText>}
           />
           <HintRow
             title={messages.devTools}
@@ -44,7 +44,7 @@ export function HomeScreen() {
           />
           <HintRow
             title={messages.freshStart}
-            hint={<AppText type="code">npm run reset-project</AppText>}
+            hint={<AppText type="code">pnpm reset-project</AppText>}
           />
         </AppView>
 

@@ -4,16 +4,16 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
 ## Get started
 
-1. Install dependencies
+1. Install dependencies with the pnpm version in `package.json`.
 
    ```bash
-   npm install
+   pnpm install --frozen-lockfile
    ```
 
 2. Start the app
 
    ```bash
-   npx expo start
+   pnpm start
    ```
 
 In the output, you'll find options to open the app in a
@@ -23,21 +23,28 @@ In the output, you'll find options to open the app in a
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
 - [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-Define route entries in **src/app** and edit screen content in the matching directory under **src/features**. For example, **src/app/index.tsx** loads the home screen from **src/features/index/index.tsx**. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Define route entries in **src/app** and edit screen content in the matching directory under **src/features**. For example, **src/app/(tabs)/index.tsx** loads the home screen from **src/features/(tabs)/index/index.tsx**. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+
+## Component examples
+
+In the main app, select **Examples** in the development tab bar to open `/component-examples`. To run the example package independently, use `pnpm examples`. Pass `--web` to open it at `http://localhost:8082/`. The main app's production builds exclude the package.
 
 ## Get a fresh project
 
 When you're ready, run:
 
 ```bash
-npm run reset-project
+pnpm reset-project
 ```
 
 This command can archive the starter code in **example** and creates fresh route entries in **src/app** with a home screen in **src/features/index**.
 
+### Run checks
+
+Run `pnpm check` to run ESLint and TypeScript together. GitHub Actions runs the same command for pull requests and pushes to `main`.
+
 ### Other setup steps
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
 - If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
 - Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
 
